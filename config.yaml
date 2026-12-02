@@ -1,5 +1,5 @@
 invokerPackage: Aternos\HangarApi
-artifactVersion: 6.0.1
+artifactVersion: 6.0.2
 generatorName: php-nextgen
 outputDir: .
 sourceFolder: src
