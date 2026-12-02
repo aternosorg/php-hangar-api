@@ -39,5 +39,9 @@
         "psr-4": {
             "Aternos\\HangarApi\\Tests\\": "tests/"
         }
+    },
+    "scripts": {
+        "generate": "rm -rf src/Api src/Model docs/Api docs/Model; openapi-generator-cli generate -c config.yaml",
+        "test": "phpunit"
     }
 }
