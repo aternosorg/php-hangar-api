@@ -83,10 +83,10 @@ class CreateAPIKeyForm implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'expires_at' => false,
+        'expires_at' => true,
         'name' => false,
         'permissions' => false,
-        'projects' => false
+        'projects' => true
     ];
 
     /**
@@ -273,6 +273,9 @@ class CreateAPIKeyForm implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['expires_at'] === null && !$this->isNullableSetToNull('expires_at')) {
+            $invalidProperties[] = "'expires_at' is required";
+        }
         if ($this->container['name'] === null) {
             $invalidProperties[] = "'name' can't be null";
         }
@@ -286,6 +289,9 @@ class CreateAPIKeyForm implements ModelInterface, ArrayAccess, JsonSerializable
 
         if ($this->container['permissions'] === null) {
             $invalidProperties[] = "'permissions' can't be null";
+        }
+        if ($this->container['projects'] === null && !$this->isNullableSetToNull('projects')) {
+            $invalidProperties[] = "'projects' is required";
         }
         if (!is_null($this->container['projects']) && (count($this->container['projects']) > 100)) {
             $invalidProperties[] = "invalid value for 'projects', number of items must be less than or equal to 100.";
@@ -327,7 +333,14 @@ class CreateAPIKeyForm implements ModelInterface, ArrayAccess, JsonSerializable
     public function setExpiresAt(?\DateTime $expires_at): static
     {
         if (is_null($expires_at)) {
-            throw new InvalidArgumentException('non-nullable expires_at cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'expires_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('expires_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['expires_at'] = $expires_at;
 
@@ -416,12 +429,19 @@ class CreateAPIKeyForm implements ModelInterface, ArrayAccess, JsonSerializable
     public function setProjects(?array $projects): static
     {
         if (is_null($projects)) {
-            throw new InvalidArgumentException('non-nullable projects cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'projects');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('projects', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-        if ((count($projects) > 100)) {
+        if (!is_null($projects) && (count($projects) > 100)) {
             throw new InvalidArgumentException('invalid value for $projects when calling CreateAPIKeyForm., number of items must be less than or equal to 100.');
         }
-        if ((count($projects) < 0)) {
+        if (!is_null($projects) && (count($projects) < 0)) {
             throw new InvalidArgumentException('invalid length for $projects when calling CreateAPIKeyForm., number of items must be greater than or equal to 0.');
         }
         $this->container['projects'] = $projects;

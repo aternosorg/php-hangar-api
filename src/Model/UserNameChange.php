@@ -265,6 +265,15 @@ class UserNameChange implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['date'] === null) {
+            $invalidProperties[] = "'date' can't be null";
+        }
+        if ($this->container['new_name'] === null) {
+            $invalidProperties[] = "'new_name' can't be null";
+        }
+        if ($this->container['old_name'] === null) {
+            $invalidProperties[] = "'old_name' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -280,9 +289,9 @@ class UserNameChange implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets date
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getDate(): ?\DateTime
+    public function getDate(): \DateTime
     {
         return $this->container['date'];
     }
@@ -290,11 +299,11 @@ class UserNameChange implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets date
      *
-     * @param \DateTime|null $date date
+     * @param \DateTime $date date
      *
      * @return $this
      */
-    public function setDate(?\DateTime $date): static
+    public function setDate(\DateTime $date): static
     {
         if (is_null($date)) {
             throw new InvalidArgumentException('non-nullable date cannot be null');
@@ -307,9 +316,9 @@ class UserNameChange implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets new_name
      *
-     * @return string|null
+     * @return string
      */
-    public function getNewName(): ?string
+    public function getNewName(): string
     {
         return $this->container['new_name'];
     }
@@ -317,11 +326,11 @@ class UserNameChange implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets new_name
      *
-     * @param string|null $new_name new_name
+     * @param string $new_name new_name
      *
      * @return $this
      */
-    public function setNewName(?string $new_name): static
+    public function setNewName(string $new_name): static
     {
         if (is_null($new_name)) {
             throw new InvalidArgumentException('non-nullable new_name cannot be null');
@@ -334,9 +343,9 @@ class UserNameChange implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets old_name
      *
-     * @return string|null
+     * @return string
      */
-    public function getOldName(): ?string
+    public function getOldName(): string
     {
         return $this->container['old_name'];
     }
@@ -344,11 +353,11 @@ class UserNameChange implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets old_name
      *
-     * @param string|null $old_name old_name
+     * @param string $old_name old_name
      *
      * @return $this
      */
-    public function setOldName(?string $old_name): static
+    public function setOldName(string $old_name): static
     {
         if (is_null($old_name)) {
             throw new InvalidArgumentException('non-nullable old_name cannot be null');

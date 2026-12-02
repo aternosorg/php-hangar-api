@@ -82,7 +82,7 @@ class ProjectLicense implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $openAPINullables = [
         'name' => false,
         'type' => false,
-        'url' => false
+        'url' => true
     ];
 
     /**
@@ -265,6 +265,15 @@ class ProjectLicense implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['type'] === null) {
+            $invalidProperties[] = "'type' can't be null";
+        }
+        if ($this->container['url'] === null && !$this->isNullableSetToNull('url')) {
+            $invalidProperties[] = "'url' is required";
+        }
         return $invalidProperties;
     }
 
@@ -280,9 +289,9 @@ class ProjectLicense implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -290,11 +299,11 @@ class ProjectLicense implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets name
      *
-     * @param string|null $name name
+     * @param string $name name
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -307,9 +316,9 @@ class ProjectLicense implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets type
      *
-     * @return string|null
+     * @return string
      */
-    public function getType(): ?string
+    public function getType(): string
     {
         return $this->container['type'];
     }
@@ -317,11 +326,11 @@ class ProjectLicense implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets type
      *
-     * @param string|null $type type
+     * @param string $type type
      *
      * @return $this
      */
-    public function setType(?string $type): static
+    public function setType(string $type): static
     {
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');
@@ -351,7 +360,14 @@ class ProjectLicense implements ModelInterface, ArrayAccess, JsonSerializable
     public function setUrl(?string $url): static
     {
         if (is_null($url)) {
-            throw new InvalidArgumentException('non-nullable url cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['url'] = $url;
 

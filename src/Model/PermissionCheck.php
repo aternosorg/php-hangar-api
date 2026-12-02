@@ -258,6 +258,12 @@ class PermissionCheck implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['result'] === null) {
+            $invalidProperties[] = "'result' can't be null";
+        }
+        if ($this->container['type'] === null) {
+            $invalidProperties[] = "'type' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -273,9 +279,9 @@ class PermissionCheck implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets result
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getResult(): ?bool
+    public function getResult(): bool
     {
         return $this->container['result'];
     }
@@ -283,11 +289,11 @@ class PermissionCheck implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets result
      *
-     * @param bool|null $result result
+     * @param bool $result result
      *
      * @return $this
      */
-    public function setResult(?bool $result): static
+    public function setResult(bool $result): static
     {
         if (is_null($result)) {
             throw new InvalidArgumentException('non-nullable result cannot be null');
@@ -300,9 +306,9 @@ class PermissionCheck implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets type
      *
-     * @return \Aternos\HangarApi\Model\PermissionType|null
+     * @return \Aternos\HangarApi\Model\PermissionType
      */
-    public function getType(): ?\Aternos\HangarApi\Model\PermissionType
+    public function getType(): \Aternos\HangarApi\Model\PermissionType
     {
         return $this->container['type'];
     }
@@ -310,11 +316,11 @@ class PermissionCheck implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets type
      *
-     * @param \Aternos\HangarApi\Model\PermissionType|null $type type
+     * @param \Aternos\HangarApi\Model\PermissionType $type type
      *
      * @return $this
      */
-    public function setType(?\Aternos\HangarApi\Model\PermissionType $type): static
+    public function setType(\Aternos\HangarApi\Model\PermissionType $type): static
     {
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');

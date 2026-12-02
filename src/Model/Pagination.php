@@ -265,6 +265,12 @@ class Pagination implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['count'] === null) {
+            $invalidProperties[] = "'count' can't be null";
+        }
+        if ($this->container['limit'] === null) {
+            $invalidProperties[] = "'limit' can't be null";
+        }
         if (!is_null($this->container['limit']) && ($this->container['limit'] > 25)) {
             $invalidProperties[] = "invalid value for 'limit', must be smaller than or equal to 25.";
         }
@@ -273,6 +279,9 @@ class Pagination implements ModelInterface, ArrayAccess, JsonSerializable
             $invalidProperties[] = "invalid value for 'limit', must be bigger than or equal to 1.";
         }
 
+        if ($this->container['offset'] === null) {
+            $invalidProperties[] = "'offset' can't be null";
+        }
         if (!is_null($this->container['offset']) && ($this->container['offset'] < 0)) {
             $invalidProperties[] = "invalid value for 'offset', must be bigger than or equal to 0.";
         }
@@ -292,9 +301,9 @@ class Pagination implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets count
      *
-     * @return int|null
+     * @return int
      */
-    public function getCount(): ?int
+    public function getCount(): int
     {
         return $this->container['count'];
     }
@@ -302,11 +311,11 @@ class Pagination implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets count
      *
-     * @param int|null $count count
+     * @param int $count count
      *
      * @return $this
      */
-    public function setCount(?int $count): static
+    public function setCount(int $count): static
     {
         if (is_null($count)) {
             throw new InvalidArgumentException('non-nullable count cannot be null');
@@ -319,9 +328,9 @@ class Pagination implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets limit
      *
-     * @return int|null
+     * @return int
      */
-    public function getLimit(): ?int
+    public function getLimit(): int
     {
         return $this->container['limit'];
     }
@@ -329,11 +338,11 @@ class Pagination implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets limit
      *
-     * @param int|null $limit The maximum amount of items to return
+     * @param int $limit The maximum amount of items to return
      *
      * @return $this
      */
-    public function setLimit(?int $limit): static
+    public function setLimit(int $limit): static
     {
         if (is_null($limit)) {
             throw new InvalidArgumentException('non-nullable limit cannot be null');
@@ -353,9 +362,9 @@ class Pagination implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets offset
      *
-     * @return int|null
+     * @return int
      */
-    public function getOffset(): ?int
+    public function getOffset(): int
     {
         return $this->container['offset'];
     }
@@ -363,11 +372,11 @@ class Pagination implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets offset
      *
-     * @param int|null $offset Where to start searching
+     * @param int $offset Where to start searching
      *
      * @return $this
      */
-    public function setOffset(?int $offset): static
+    public function setOffset(int $offset): static
     {
         if (is_null($offset)) {
             throw new InvalidArgumentException('non-nullable offset cannot be null');

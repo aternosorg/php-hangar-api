@@ -258,6 +258,12 @@ class DayProjectStats implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['downloads'] === null) {
+            $invalidProperties[] = "'downloads' can't be null";
+        }
+        if ($this->container['views'] === null) {
+            $invalidProperties[] = "'views' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -273,9 +279,9 @@ class DayProjectStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets downloads
      *
-     * @return int|null
+     * @return int
      */
-    public function getDownloads(): ?int
+    public function getDownloads(): int
     {
         return $this->container['downloads'];
     }
@@ -283,11 +289,11 @@ class DayProjectStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets downloads
      *
-     * @param int|null $downloads downloads
+     * @param int $downloads downloads
      *
      * @return $this
      */
-    public function setDownloads(?int $downloads): static
+    public function setDownloads(int $downloads): static
     {
         if (is_null($downloads)) {
             throw new InvalidArgumentException('non-nullable downloads cannot be null');
@@ -300,9 +306,9 @@ class DayProjectStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets views
      *
-     * @return int|null
+     * @return int
      */
-    public function getViews(): ?int
+    public function getViews(): int
     {
         return $this->container['views'];
     }
@@ -310,11 +316,11 @@ class DayProjectStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets views
      *
-     * @param int|null $views views
+     * @param int $views views
      *
      * @return $this
      */
-    public function setViews(?int $views): static
+    public function setViews(int $views): static
     {
         if (is_null($views)) {
             throw new InvalidArgumentException('non-nullable views cannot be null');

@@ -265,6 +265,15 @@ class UserPermissions implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['permission_bin_string'] === null) {
+            $invalidProperties[] = "'permission_bin_string' can't be null";
+        }
+        if ($this->container['permissions'] === null) {
+            $invalidProperties[] = "'permissions' can't be null";
+        }
+        if ($this->container['type'] === null) {
+            $invalidProperties[] = "'type' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -280,9 +289,9 @@ class UserPermissions implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets permission_bin_string
      *
-     * @return string|null
+     * @return string
      */
-    public function getPermissionBinString(): ?string
+    public function getPermissionBinString(): string
     {
         return $this->container['permission_bin_string'];
     }
@@ -290,11 +299,11 @@ class UserPermissions implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets permission_bin_string
      *
-     * @param string|null $permission_bin_string permission_bin_string
+     * @param string $permission_bin_string permission_bin_string
      *
      * @return $this
      */
-    public function setPermissionBinString(?string $permission_bin_string): static
+    public function setPermissionBinString(string $permission_bin_string): static
     {
         if (is_null($permission_bin_string)) {
             throw new InvalidArgumentException('non-nullable permission_bin_string cannot be null');
@@ -307,9 +316,9 @@ class UserPermissions implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets permissions
      *
-     * @return \Aternos\HangarApi\Model\NamedPermission[]|null
+     * @return \Aternos\HangarApi\Model\NamedPermission[]
      */
-    public function getPermissions(): ?array
+    public function getPermissions(): array
     {
         return $this->container['permissions'];
     }
@@ -317,11 +326,11 @@ class UserPermissions implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets permissions
      *
-     * @param \Aternos\HangarApi\Model\NamedPermission[]|null $permissions permissions
+     * @param \Aternos\HangarApi\Model\NamedPermission[] $permissions permissions
      *
      * @return $this
      */
-    public function setPermissions(?array $permissions): static
+    public function setPermissions(array $permissions): static
     {
         if (is_null($permissions)) {
             throw new InvalidArgumentException('non-nullable permissions cannot be null');
@@ -334,9 +343,9 @@ class UserPermissions implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets type
      *
-     * @return \Aternos\HangarApi\Model\PermissionType|null
+     * @return \Aternos\HangarApi\Model\PermissionType
      */
-    public function getType(): ?\Aternos\HangarApi\Model\PermissionType
+    public function getType(): \Aternos\HangarApi\Model\PermissionType
     {
         return $this->container['type'];
     }
@@ -344,11 +353,11 @@ class UserPermissions implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets type
      *
-     * @param \Aternos\HangarApi\Model\PermissionType|null $type type
+     * @param \Aternos\HangarApi\Model\PermissionType $type type
      *
      * @return $this
      */
-    public function setType(?\Aternos\HangarApi\Model\PermissionType $type): static
+    public function setType(\Aternos\HangarApi\Model\PermissionType $type): static
     {
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');

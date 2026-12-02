@@ -265,6 +265,15 @@ class FileInfo implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['sha256_hash'] === null) {
+            $invalidProperties[] = "'sha256_hash' can't be null";
+        }
+        if ($this->container['size_bytes'] === null) {
+            $invalidProperties[] = "'size_bytes' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -280,9 +289,9 @@ class FileInfo implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -290,11 +299,11 @@ class FileInfo implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets name
      *
-     * @param string|null $name name
+     * @param string $name name
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -307,9 +316,9 @@ class FileInfo implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets sha256_hash
      *
-     * @return string|null
+     * @return string
      */
-    public function getSha256Hash(): ?string
+    public function getSha256Hash(): string
     {
         return $this->container['sha256_hash'];
     }
@@ -317,11 +326,11 @@ class FileInfo implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets sha256_hash
      *
-     * @param string|null $sha256_hash sha256_hash
+     * @param string $sha256_hash sha256_hash
      *
      * @return $this
      */
-    public function setSha256Hash(?string $sha256_hash): static
+    public function setSha256Hash(string $sha256_hash): static
     {
         if (is_null($sha256_hash)) {
             throw new InvalidArgumentException('non-nullable sha256_hash cannot be null');
@@ -334,9 +343,9 @@ class FileInfo implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets size_bytes
      *
-     * @return int|null
+     * @return int
      */
-    public function getSizeBytes(): ?int
+    public function getSizeBytes(): int
     {
         return $this->container['size_bytes'];
     }
@@ -344,11 +353,11 @@ class FileInfo implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets size_bytes
      *
-     * @param int|null $size_bytes size_bytes
+     * @param int $size_bytes size_bytes
      *
      * @return $this
      */
-    public function setSizeBytes(?int $size_bytes): static
+    public function setSizeBytes(int $size_bytes): static
     {
         if (is_null($size_bytes)) {
             throw new InvalidArgumentException('non-nullable size_bytes cannot be null');

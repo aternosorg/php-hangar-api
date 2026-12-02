@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**flagged** | **bool** |  | [optional]
-**starred** | **bool** |  | [optional]
-**watching** | **bool** |  | [optional]
+**flagged** | **bool** |  |
+**starred** | **bool** |  |
+**watching** | **bool** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

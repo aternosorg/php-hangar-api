@@ -258,6 +258,12 @@ class ProjectNamespace implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['owner'] === null) {
+            $invalidProperties[] = "'owner' can't be null";
+        }
+        if ($this->container['slug'] === null) {
+            $invalidProperties[] = "'slug' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -273,9 +279,9 @@ class ProjectNamespace implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets owner
      *
-     * @return string|null
+     * @return string
      */
-    public function getOwner(): ?string
+    public function getOwner(): string
     {
         return $this->container['owner'];
     }
@@ -283,11 +289,11 @@ class ProjectNamespace implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets owner
      *
-     * @param string|null $owner owner
+     * @param string $owner owner
      *
      * @return $this
      */
-    public function setOwner(?string $owner): static
+    public function setOwner(string $owner): static
     {
         if (is_null($owner)) {
             throw new InvalidArgumentException('non-nullable owner cannot be null');
@@ -300,9 +306,9 @@ class ProjectNamespace implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets slug
      *
-     * @return string|null
+     * @return string
      */
-    public function getSlug(): ?string
+    public function getSlug(): string
     {
         return $this->container['slug'];
     }
@@ -310,11 +316,11 @@ class ProjectNamespace implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets slug
      *
-     * @param string|null $slug The unique name of a project
+     * @param string $slug The unique name of a project
      *
      * @return $this
      */
-    public function setSlug(?string $slug): static
+    public function setSlug(string $slug): static
     {
         if (is_null($slug)) {
             throw new InvalidArgumentException('non-nullable slug cannot be null');

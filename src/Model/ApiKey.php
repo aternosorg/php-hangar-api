@@ -91,8 +91,8 @@ class ApiKey implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPINullables = [
         'created_at' => false,
-        'expires_at' => false,
-        'last_used' => false,
+        'expires_at' => true,
+        'last_used' => true,
         'name' => false,
         'permissions' => false,
         'project_scoped' => false,
@@ -300,6 +300,30 @@ class ApiKey implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['created_at'] === null) {
+            $invalidProperties[] = "'created_at' can't be null";
+        }
+        if ($this->container['expires_at'] === null && !$this->isNullableSetToNull('expires_at')) {
+            $invalidProperties[] = "'expires_at' is required";
+        }
+        if ($this->container['last_used'] === null && !$this->isNullableSetToNull('last_used')) {
+            $invalidProperties[] = "'last_used' is required";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['permissions'] === null) {
+            $invalidProperties[] = "'permissions' can't be null";
+        }
+        if ($this->container['project_scoped'] === null) {
+            $invalidProperties[] = "'project_scoped' can't be null";
+        }
+        if ($this->container['projects'] === null) {
+            $invalidProperties[] = "'projects' can't be null";
+        }
+        if ($this->container['token_identifier'] === null) {
+            $invalidProperties[] = "'token_identifier' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -315,9 +339,9 @@ class ApiKey implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets created_at
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getCreatedAt(): ?\DateTime
+    public function getCreatedAt(): \DateTime
     {
         return $this->container['created_at'];
     }
@@ -325,11 +349,11 @@ class ApiKey implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets created_at
      *
-     * @param \DateTime|null $created_at created_at
+     * @param \DateTime $created_at created_at
      *
      * @return $this
      */
-    public function setCreatedAt(?\DateTime $created_at): static
+    public function setCreatedAt(\DateTime $created_at): static
     {
         if (is_null($created_at)) {
             throw new InvalidArgumentException('non-nullable created_at cannot be null');
@@ -359,7 +383,14 @@ class ApiKey implements ModelInterface, ArrayAccess, JsonSerializable
     public function setExpiresAt(?\DateTime $expires_at): static
     {
         if (is_null($expires_at)) {
-            throw new InvalidArgumentException('non-nullable expires_at cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'expires_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('expires_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['expires_at'] = $expires_at;
 
@@ -386,7 +417,14 @@ class ApiKey implements ModelInterface, ArrayAccess, JsonSerializable
     public function setLastUsed(?\DateTime $last_used): static
     {
         if (is_null($last_used)) {
-            throw new InvalidArgumentException('non-nullable last_used cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'last_used');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('last_used', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['last_used'] = $last_used;
 
@@ -396,9 +434,9 @@ class ApiKey implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -406,11 +444,11 @@ class ApiKey implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets name
      *
-     * @param string|null $name name
+     * @param string $name name
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -423,9 +461,9 @@ class ApiKey implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets permissions
      *
-     * @return \Aternos\HangarApi\Model\NamedPermission[]|null
+     * @return \Aternos\HangarApi\Model\NamedPermission[]
      */
-    public function getPermissions(): ?array
+    public function getPermissions(): array
     {
         return $this->container['permissions'];
     }
@@ -433,11 +471,11 @@ class ApiKey implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets permissions
      *
-     * @param \Aternos\HangarApi\Model\NamedPermission[]|null $permissions permissions
+     * @param \Aternos\HangarApi\Model\NamedPermission[] $permissions permissions
      *
      * @return $this
      */
-    public function setPermissions(?array $permissions): static
+    public function setPermissions(array $permissions): static
     {
         if (is_null($permissions)) {
             throw new InvalidArgumentException('non-nullable permissions cannot be null');
@@ -450,9 +488,9 @@ class ApiKey implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets project_scoped
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getProjectScoped(): ?bool
+    public function getProjectScoped(): bool
     {
         return $this->container['project_scoped'];
     }
@@ -460,11 +498,11 @@ class ApiKey implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets project_scoped
      *
-     * @param bool|null $project_scoped Whether the key may only be used on the projects listed below
+     * @param bool $project_scoped Whether the key may only be used on the projects listed below
      *
      * @return $this
      */
-    public function setProjectScoped(?bool $project_scoped): static
+    public function setProjectScoped(bool $project_scoped): static
     {
         if (is_null($project_scoped)) {
             throw new InvalidArgumentException('non-nullable project_scoped cannot be null');
@@ -477,9 +515,9 @@ class ApiKey implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets projects
      *
-     * @return \Aternos\HangarApi\Model\ProjectNamespace[]|null
+     * @return \Aternos\HangarApi\Model\ProjectNamespace[]
      */
-    public function getProjects(): ?array
+    public function getProjects(): array
     {
         return $this->container['projects'];
     }
@@ -487,11 +525,11 @@ class ApiKey implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets projects
      *
-     * @param \Aternos\HangarApi\Model\ProjectNamespace[]|null $projects The projects the key is limited to, empty unless the key is project scoped
+     * @param \Aternos\HangarApi\Model\ProjectNamespace[] $projects The projects the key is limited to, empty unless the key is project scoped
      *
      * @return $this
      */
-    public function setProjects(?array $projects): static
+    public function setProjects(array $projects): static
     {
         if (is_null($projects)) {
             throw new InvalidArgumentException('non-nullable projects cannot be null');
@@ -504,9 +542,9 @@ class ApiKey implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets token_identifier
      *
-     * @return string|null
+     * @return string
      */
-    public function getTokenIdentifier(): ?string
+    public function getTokenIdentifier(): string
     {
         return $this->container['token_identifier'];
     }
@@ -514,11 +552,11 @@ class ApiKey implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets token_identifier
      *
-     * @param string|null $token_identifier token_identifier
+     * @param string $token_identifier token_identifier
      *
      * @return $this
      */
-    public function setTokenIdentifier(?string $token_identifier): static
+    public function setTokenIdentifier(string $token_identifier): static
     {
         if (is_null($token_identifier)) {
             throw new InvalidArgumentException('non-nullable token_identifier cannot be null');

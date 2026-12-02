@@ -272,6 +272,18 @@ class ProjectMember implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['permissions'] === null) {
+            $invalidProperties[] = "'permissions' can't be null";
+        }
+        if ($this->container['title'] === null) {
+            $invalidProperties[] = "'title' can't be null";
+        }
+        if ($this->container['user'] === null) {
+            $invalidProperties[] = "'user' can't be null";
+        }
+        if ($this->container['user_id'] === null) {
+            $invalidProperties[] = "'user_id' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -287,9 +299,9 @@ class ProjectMember implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets permissions
      *
-     * @return \Aternos\HangarApi\Model\NamedPermission[]|null
+     * @return \Aternos\HangarApi\Model\NamedPermission[]
      */
-    public function getPermissions(): ?array
+    public function getPermissions(): array
     {
         return $this->container['permissions'];
     }
@@ -297,11 +309,11 @@ class ProjectMember implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets permissions
      *
-     * @param \Aternos\HangarApi\Model\NamedPermission[]|null $permissions What the member is allowed to do in this project
+     * @param \Aternos\HangarApi\Model\NamedPermission[] $permissions What the member is allowed to do in this project
      *
      * @return $this
      */
-    public function setPermissions(?array $permissions): static
+    public function setPermissions(array $permissions): static
     {
         if (is_null($permissions)) {
             throw new InvalidArgumentException('non-nullable permissions cannot be null');
@@ -314,9 +326,9 @@ class ProjectMember implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets title
      *
-     * @return string|null
+     * @return string
      */
-    public function getTitle(): ?string
+    public function getTitle(): string
     {
         return $this->container['title'];
     }
@@ -324,11 +336,11 @@ class ProjectMember implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets title
      *
-     * @param string|null $title The member's title within the project, chosen when they were added
+     * @param string $title The member's title within the project, chosen when they were added
      *
      * @return $this
      */
-    public function setTitle(?string $title): static
+    public function setTitle(string $title): static
     {
         if (is_null($title)) {
             throw new InvalidArgumentException('non-nullable title cannot be null');
@@ -341,9 +353,9 @@ class ProjectMember implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets user
      *
-     * @return string|null
+     * @return string
      */
-    public function getUser(): ?string
+    public function getUser(): string
     {
         return $this->container['user'];
     }
@@ -351,11 +363,11 @@ class ProjectMember implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets user
      *
-     * @param string|null $user user
+     * @param string $user user
      *
      * @return $this
      */
-    public function setUser(?string $user): static
+    public function setUser(string $user): static
     {
         if (is_null($user)) {
             throw new InvalidArgumentException('non-nullable user cannot be null');
@@ -368,9 +380,9 @@ class ProjectMember implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets user_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getUserId(): ?int
+    public function getUserId(): int
     {
         return $this->container['user_id'];
     }
@@ -378,11 +390,11 @@ class ProjectMember implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets user_id
      *
-     * @param int|null $user_id user_id
+     * @param int $user_id user_id
      *
      * @return $this
      */
-    public function setUserId(?int $user_id): static
+    public function setUserId(int $user_id): static
     {
         if (is_null($user_id)) {
             throw new InvalidArgumentException('non-nullable user_id cannot be null');

@@ -265,6 +265,15 @@ class UserActions implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['flagged'] === null) {
+            $invalidProperties[] = "'flagged' can't be null";
+        }
+        if ($this->container['starred'] === null) {
+            $invalidProperties[] = "'starred' can't be null";
+        }
+        if ($this->container['watching'] === null) {
+            $invalidProperties[] = "'watching' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -280,9 +289,9 @@ class UserActions implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets flagged
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getFlagged(): ?bool
+    public function getFlagged(): bool
     {
         return $this->container['flagged'];
     }
@@ -290,11 +299,11 @@ class UserActions implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets flagged
      *
-     * @param bool|null $flagged flagged
+     * @param bool $flagged flagged
      *
      * @return $this
      */
-    public function setFlagged(?bool $flagged): static
+    public function setFlagged(bool $flagged): static
     {
         if (is_null($flagged)) {
             throw new InvalidArgumentException('non-nullable flagged cannot be null');
@@ -307,9 +316,9 @@ class UserActions implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets starred
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getStarred(): ?bool
+    public function getStarred(): bool
     {
         return $this->container['starred'];
     }
@@ -317,11 +326,11 @@ class UserActions implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets starred
      *
-     * @param bool|null $starred starred
+     * @param bool $starred starred
      *
      * @return $this
      */
-    public function setStarred(?bool $starred): static
+    public function setStarred(bool $starred): static
     {
         if (is_null($starred)) {
             throw new InvalidArgumentException('non-nullable starred cannot be null');
@@ -334,9 +343,9 @@ class UserActions implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets watching
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getWatching(): ?bool
+    public function getWatching(): bool
     {
         return $this->container['watching'];
     }
@@ -344,11 +353,11 @@ class UserActions implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets watching
      *
-     * @param bool|null $watching watching
+     * @param bool $watching watching
      *
      * @return $this
      */
-    public function setWatching(?bool $watching): static
+    public function setWatching(bool $watching): static
     {
         if (is_null($watching)) {
             throw new InvalidArgumentException('non-nullable watching cannot be null');

@@ -258,6 +258,12 @@ class PlatformVersion implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['platform'] === null) {
+            $invalidProperties[] = "'platform' can't be null";
+        }
+        if ($this->container['versions'] === null) {
+            $invalidProperties[] = "'versions' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -273,9 +279,9 @@ class PlatformVersion implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets platform
      *
-     * @return int|null
+     * @return int
      */
-    public function getPlatform(): ?int
+    public function getPlatform(): int
     {
         return $this->container['platform'];
     }
@@ -283,11 +289,11 @@ class PlatformVersion implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets platform
      *
-     * @param int|null $platform platform
+     * @param int $platform platform
      *
      * @return $this
      */
-    public function setPlatform(?int $platform): static
+    public function setPlatform(int $platform): static
     {
         if (is_null($platform)) {
             throw new InvalidArgumentException('non-nullable platform cannot be null');
@@ -300,9 +306,9 @@ class PlatformVersion implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets versions
      *
-     * @return string[]|null
+     * @return string[]
      */
-    public function getVersions(): ?array
+    public function getVersions(): array
     {
         return $this->container['versions'];
     }
@@ -310,11 +316,11 @@ class PlatformVersion implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets versions
      *
-     * @param string[]|null $versions versions
+     * @param string[] $versions versions
      *
      * @return $this
      */
-    public function setVersions(?array $versions): static
+    public function setVersions(array $versions): static
     {
         if (is_null($versions)) {
             throw new InvalidArgumentException('non-nullable versions cannot be null');

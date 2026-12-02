@@ -258,6 +258,12 @@ class VersionStats implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['platform_downloads'] === null) {
+            $invalidProperties[] = "'platform_downloads' can't be null";
+        }
+        if ($this->container['total_downloads'] === null) {
+            $invalidProperties[] = "'total_downloads' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -273,9 +279,9 @@ class VersionStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets platform_downloads
      *
-     * @return array<string,int>|null
+     * @return array<string,int>
      */
-    public function getPlatformDownloads(): ?array
+    public function getPlatformDownloads(): array
     {
         return $this->container['platform_downloads'];
     }
@@ -283,11 +289,11 @@ class VersionStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets platform_downloads
      *
-     * @param array<string,int>|null $platform_downloads platform_downloads
+     * @param array<string,int> $platform_downloads platform_downloads
      *
      * @return $this
      */
-    public function setPlatformDownloads(?array $platform_downloads): static
+    public function setPlatformDownloads(array $platform_downloads): static
     {
         if (is_null($platform_downloads)) {
             throw new InvalidArgumentException('non-nullable platform_downloads cannot be null');
@@ -300,9 +306,9 @@ class VersionStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets total_downloads
      *
-     * @return int|null
+     * @return int
      */
-    public function getTotalDownloads(): ?int
+    public function getTotalDownloads(): int
     {
         return $this->container['total_downloads'];
     }
@@ -310,11 +316,11 @@ class VersionStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets total_downloads
      *
-     * @param int|null $total_downloads total_downloads
+     * @param int $total_downloads total_downloads
      *
      * @return $this
      */
-    public function setTotalDownloads(?int $total_downloads): static
+    public function setTotalDownloads(int $total_downloads): static
     {
         if (is_null($total_downloads)) {
             throw new InvalidArgumentException('non-nullable total_downloads cannot be null');

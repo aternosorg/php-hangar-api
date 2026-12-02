@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **int** |  | [optional]
+**id** | **int** |  |
 **links** | [**\Aternos\HangarApi\Model\Link[]**](Link.md) |  |
-**title** | **string** |  | [optional]
+**title** | **string** |  |
 **type** | **string** | Type of the link. Either SIDEBAR or TOP |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

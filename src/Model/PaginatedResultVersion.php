@@ -258,6 +258,12 @@ class PaginatedResultVersion implements ModelInterface, ArrayAccess, JsonSeriali
     {
         $invalidProperties = [];
 
+        if ($this->container['pagination'] === null) {
+            $invalidProperties[] = "'pagination' can't be null";
+        }
+        if ($this->container['result'] === null) {
+            $invalidProperties[] = "'result' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -273,9 +279,9 @@ class PaginatedResultVersion implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Gets pagination
      *
-     * @return \Aternos\HangarApi\Model\Pagination|null
+     * @return \Aternos\HangarApi\Model\Pagination
      */
-    public function getPagination(): ?\Aternos\HangarApi\Model\Pagination
+    public function getPagination(): \Aternos\HangarApi\Model\Pagination
     {
         return $this->container['pagination'];
     }
@@ -283,11 +289,11 @@ class PaginatedResultVersion implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets pagination
      *
-     * @param \Aternos\HangarApi\Model\Pagination|null $pagination pagination
+     * @param \Aternos\HangarApi\Model\Pagination $pagination pagination
      *
      * @return $this
      */
-    public function setPagination(?\Aternos\HangarApi\Model\Pagination $pagination): static
+    public function setPagination(\Aternos\HangarApi\Model\Pagination $pagination): static
     {
         if (is_null($pagination)) {
             throw new InvalidArgumentException('non-nullable pagination cannot be null');
@@ -300,9 +306,9 @@ class PaginatedResultVersion implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Gets result
      *
-     * @return \Aternos\HangarApi\Model\Version[]|null
+     * @return \Aternos\HangarApi\Model\Version[]
      */
-    public function getResult(): ?array
+    public function getResult(): array
     {
         return $this->container['result'];
     }
@@ -310,11 +316,11 @@ class PaginatedResultVersion implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets result
      *
-     * @param \Aternos\HangarApi\Model\Version[]|null $result result
+     * @param \Aternos\HangarApi\Model\Version[] $result result
      *
      * @return $this
      */
-    public function setResult(?array $result): static
+    public function setResult(array $result): static
     {
         if (is_null($result)) {
             throw new InvalidArgumentException('non-nullable result cannot be null');

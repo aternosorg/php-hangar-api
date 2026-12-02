@@ -293,14 +293,26 @@ class ProjectSettings implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['donation'] === null) {
+            $invalidProperties[] = "'donation' can't be null";
+        }
         if ($this->container['keywords'] === null) {
             $invalidProperties[] = "'keywords' can't be null";
+        }
+        if ($this->container['license'] === null) {
+            $invalidProperties[] = "'license' can't be null";
         }
         if ($this->container['links'] === null) {
             $invalidProperties[] = "'links' can't be null";
         }
+        if ($this->container['sponsors'] === null) {
+            $invalidProperties[] = "'sponsors' can't be null";
+        }
         if ($this->container['tags'] === null) {
             $invalidProperties[] = "'tags' can't be null";
+        }
+        if ($this->container['unlisted'] === null) {
+            $invalidProperties[] = "'unlisted' can't be null";
         }
         return $invalidProperties;
     }
@@ -317,10 +329,10 @@ class ProjectSettings implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets donation
      *
-     * @return \Aternos\HangarApi\Model\ProjectDonationSettings|null
+     * @return \Aternos\HangarApi\Model\ProjectDonationSettings
      * @deprecated
      */
-    public function getDonation(): ?\Aternos\HangarApi\Model\ProjectDonationSettings
+    public function getDonation(): \Aternos\HangarApi\Model\ProjectDonationSettings
     {
         return $this->container['donation'];
     }
@@ -328,12 +340,12 @@ class ProjectSettings implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets donation
      *
-     * @param \Aternos\HangarApi\Model\ProjectDonationSettings|null $donation donation
+     * @param \Aternos\HangarApi\Model\ProjectDonationSettings $donation donation
      *
      * @return $this
      * @deprecated
      */
-    public function setDonation(?\Aternos\HangarApi\Model\ProjectDonationSettings $donation): static
+    public function setDonation(\Aternos\HangarApi\Model\ProjectDonationSettings $donation): static
     {
         if (is_null($donation)) {
             throw new InvalidArgumentException('non-nullable donation cannot be null');
@@ -373,9 +385,9 @@ class ProjectSettings implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets license
      *
-     * @return \Aternos\HangarApi\Model\ProjectLicense|null
+     * @return \Aternos\HangarApi\Model\ProjectLicense
      */
-    public function getLicense(): ?\Aternos\HangarApi\Model\ProjectLicense
+    public function getLicense(): \Aternos\HangarApi\Model\ProjectLicense
     {
         return $this->container['license'];
     }
@@ -383,11 +395,11 @@ class ProjectSettings implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets license
      *
-     * @param \Aternos\HangarApi\Model\ProjectLicense|null $license license
+     * @param \Aternos\HangarApi\Model\ProjectLicense $license license
      *
      * @return $this
      */
-    public function setLicense(?\Aternos\HangarApi\Model\ProjectLicense $license): static
+    public function setLicense(\Aternos\HangarApi\Model\ProjectLicense $license): static
     {
         if (is_null($license)) {
             throw new InvalidArgumentException('non-nullable license cannot be null');
@@ -427,9 +439,9 @@ class ProjectSettings implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets sponsors
      *
-     * @return string|null
+     * @return string
      */
-    public function getSponsors(): ?string
+    public function getSponsors(): string
     {
         return $this->container['sponsors'];
     }
@@ -437,11 +449,11 @@ class ProjectSettings implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets sponsors
      *
-     * @param string|null $sponsors sponsors
+     * @param string $sponsors sponsors
      *
      * @return $this
      */
-    public function setSponsors(?string $sponsors): static
+    public function setSponsors(string $sponsors): static
     {
         if (is_null($sponsors)) {
             throw new InvalidArgumentException('non-nullable sponsors cannot be null');
@@ -481,9 +493,9 @@ class ProjectSettings implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets unlisted
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getUnlisted(): ?bool
+    public function getUnlisted(): bool
     {
         return $this->container['unlisted'];
     }
@@ -491,11 +503,11 @@ class ProjectSettings implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets unlisted
      *
-     * @param bool|null $unlisted Whether the project is reachable by link but left out of search, the homepage and profiles
+     * @param bool $unlisted Whether the project is reachable by link but left out of search, the homepage and profiles
      *
      * @return $this
      */
-    public function setUnlisted(?bool $unlisted): static
+    public function setUnlisted(bool $unlisted): static
     {
         if (is_null($unlisted)) {
             throw new InvalidArgumentException('non-nullable unlisted cannot be null');

@@ -258,6 +258,12 @@ class ProjectDonationSettings implements ModelInterface, ArrayAccess, JsonSerial
     {
         $invalidProperties = [];
 
+        if ($this->container['enable'] === null) {
+            $invalidProperties[] = "'enable' can't be null";
+        }
+        if ($this->container['subject'] === null) {
+            $invalidProperties[] = "'subject' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -273,9 +279,9 @@ class ProjectDonationSettings implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets enable
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getEnable(): ?bool
+    public function getEnable(): bool
     {
         return $this->container['enable'];
     }
@@ -283,11 +289,11 @@ class ProjectDonationSettings implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets enable
      *
-     * @param bool|null $enable enable
+     * @param bool $enable enable
      *
      * @return $this
      */
-    public function setEnable(?bool $enable): static
+    public function setEnable(bool $enable): static
     {
         if (is_null($enable)) {
             throw new InvalidArgumentException('non-nullable enable cannot be null');
@@ -300,9 +306,9 @@ class ProjectDonationSettings implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets subject
      *
-     * @return string|null
+     * @return string
      */
-    public function getSubject(): ?string
+    public function getSubject(): string
     {
         return $this->container['subject'];
     }
@@ -310,11 +316,11 @@ class ProjectDonationSettings implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets subject
      *
-     * @param string|null $subject subject
+     * @param string $subject subject
      *
      * @return $this
      */
-    public function setSubject(?string $subject): static
+    public function setSubject(string $subject): static
     {
         if (is_null($subject)) {
             throw new InvalidArgumentException('non-nullable subject cannot be null');

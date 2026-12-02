@@ -356,6 +356,54 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['author'] === null) {
+            $invalidProperties[] = "'author' can't be null";
+        }
+        if ($this->container['channel'] === null) {
+            $invalidProperties[] = "'channel' can't be null";
+        }
+        if ($this->container['created_at'] === null) {
+            $invalidProperties[] = "'created_at' can't be null";
+        }
+        if ($this->container['description'] === null) {
+            $invalidProperties[] = "'description' can't be null";
+        }
+        if ($this->container['downloads'] === null) {
+            $invalidProperties[] = "'downloads' can't be null";
+        }
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['member_names'] === null) {
+            $invalidProperties[] = "'member_names' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['pinned_status'] === null) {
+            $invalidProperties[] = "'pinned_status' can't be null";
+        }
+        if ($this->container['platform_dependencies'] === null) {
+            $invalidProperties[] = "'platform_dependencies' can't be null";
+        }
+        if ($this->container['platform_dependencies_formatted'] === null) {
+            $invalidProperties[] = "'platform_dependencies_formatted' can't be null";
+        }
+        if ($this->container['plugin_dependencies'] === null) {
+            $invalidProperties[] = "'plugin_dependencies' can't be null";
+        }
+        if ($this->container['project_id'] === null) {
+            $invalidProperties[] = "'project_id' can't be null";
+        }
+        if ($this->container['review_state'] === null) {
+            $invalidProperties[] = "'review_state' can't be null";
+        }
+        if ($this->container['stats'] === null) {
+            $invalidProperties[] = "'stats' can't be null";
+        }
+        if ($this->container['visibility'] === null) {
+            $invalidProperties[] = "'visibility' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -371,9 +419,9 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets author
      *
-     * @return string|null
+     * @return string
      */
-    public function getAuthor(): ?string
+    public function getAuthor(): string
     {
         return $this->container['author'];
     }
@@ -381,11 +429,11 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets author
      *
-     * @param string|null $author author
+     * @param string $author author
      *
      * @return $this
      */
-    public function setAuthor(?string $author): static
+    public function setAuthor(string $author): static
     {
         if (is_null($author)) {
             throw new InvalidArgumentException('non-nullable author cannot be null');
@@ -398,9 +446,9 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets channel
      *
-     * @return \Aternos\HangarApi\Model\ProjectChannel|null
+     * @return \Aternos\HangarApi\Model\ProjectChannel
      */
-    public function getChannel(): ?\Aternos\HangarApi\Model\ProjectChannel
+    public function getChannel(): \Aternos\HangarApi\Model\ProjectChannel
     {
         return $this->container['channel'];
     }
@@ -408,11 +456,11 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets channel
      *
-     * @param \Aternos\HangarApi\Model\ProjectChannel|null $channel channel
+     * @param \Aternos\HangarApi\Model\ProjectChannel $channel channel
      *
      * @return $this
      */
-    public function setChannel(?\Aternos\HangarApi\Model\ProjectChannel $channel): static
+    public function setChannel(\Aternos\HangarApi\Model\ProjectChannel $channel): static
     {
         if (is_null($channel)) {
             throw new InvalidArgumentException('non-nullable channel cannot be null');
@@ -425,9 +473,9 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets created_at
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getCreatedAt(): ?\DateTime
+    public function getCreatedAt(): \DateTime
     {
         return $this->container['created_at'];
     }
@@ -435,11 +483,11 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets created_at
      *
-     * @param \DateTime|null $created_at created_at
+     * @param \DateTime $created_at created_at
      *
      * @return $this
      */
-    public function setCreatedAt(?\DateTime $created_at): static
+    public function setCreatedAt(\DateTime $created_at): static
     {
         if (is_null($created_at)) {
             throw new InvalidArgumentException('non-nullable created_at cannot be null');
@@ -452,9 +500,9 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets description
      *
-     * @return string|null
+     * @return string
      */
-    public function getDescription(): ?string
+    public function getDescription(): string
     {
         return $this->container['description'];
     }
@@ -462,11 +510,11 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets description
      *
-     * @param string|null $description description
+     * @param string $description description
      *
      * @return $this
      */
-    public function setDescription(?string $description): static
+    public function setDescription(string $description): static
     {
         if (is_null($description)) {
             throw new InvalidArgumentException('non-nullable description cannot be null');
@@ -479,9 +527,9 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets downloads
      *
-     * @return array<string,\Aternos\HangarApi\Model\PlatformVersionDownload>|null
+     * @return array<string,\Aternos\HangarApi\Model\PlatformVersionDownload>
      */
-    public function getDownloads(): ?array
+    public function getDownloads(): array
     {
         return $this->container['downloads'];
     }
@@ -489,11 +537,11 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets downloads
      *
-     * @param array<string,\Aternos\HangarApi\Model\PlatformVersionDownload>|null $downloads downloads
+     * @param array<string,\Aternos\HangarApi\Model\PlatformVersionDownload> $downloads downloads
      *
      * @return $this
      */
-    public function setDownloads(?array $downloads): static
+    public function setDownloads(array $downloads): static
     {
         if (is_null($downloads)) {
             throw new InvalidArgumentException('non-nullable downloads cannot be null');
@@ -506,9 +554,9 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -516,11 +564,11 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -533,9 +581,9 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets member_names
      *
-     * @return string[]|null
+     * @return string[]
      */
-    public function getMemberNames(): ?array
+    public function getMemberNames(): array
     {
         return $this->container['member_names'];
     }
@@ -543,11 +591,11 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets member_names
      *
-     * @param string[]|null $member_names member_names
+     * @param string[] $member_names member_names
      *
      * @return $this
      */
-    public function setMemberNames(?array $member_names): static
+    public function setMemberNames(array $member_names): static
     {
         if (is_null($member_names)) {
             throw new InvalidArgumentException('non-nullable member_names cannot be null');
@@ -560,9 +608,9 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -570,11 +618,11 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets name
      *
-     * @param string|null $name name
+     * @param string $name name
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -587,9 +635,9 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets pinned_status
      *
-     * @return \Aternos\HangarApi\Model\PinnedStatus|null
+     * @return \Aternos\HangarApi\Model\PinnedStatus
      */
-    public function getPinnedStatus(): ?\Aternos\HangarApi\Model\PinnedStatus
+    public function getPinnedStatus(): \Aternos\HangarApi\Model\PinnedStatus
     {
         return $this->container['pinned_status'];
     }
@@ -597,11 +645,11 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets pinned_status
      *
-     * @param \Aternos\HangarApi\Model\PinnedStatus|null $pinned_status pinned_status
+     * @param \Aternos\HangarApi\Model\PinnedStatus $pinned_status pinned_status
      *
      * @return $this
      */
-    public function setPinnedStatus(?\Aternos\HangarApi\Model\PinnedStatus $pinned_status): static
+    public function setPinnedStatus(\Aternos\HangarApi\Model\PinnedStatus $pinned_status): static
     {
         if (is_null($pinned_status)) {
             throw new InvalidArgumentException('non-nullable pinned_status cannot be null');
@@ -614,9 +662,9 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets platform_dependencies
      *
-     * @return array<string,string[]>|null
+     * @return array<string,string[]>
      */
-    public function getPlatformDependencies(): ?array
+    public function getPlatformDependencies(): array
     {
         return $this->container['platform_dependencies'];
     }
@@ -624,11 +672,11 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets platform_dependencies
      *
-     * @param array<string,string[]>|null $platform_dependencies platform_dependencies
+     * @param array<string,string[]> $platform_dependencies platform_dependencies
      *
      * @return $this
      */
-    public function setPlatformDependencies(?array $platform_dependencies): static
+    public function setPlatformDependencies(array $platform_dependencies): static
     {
         if (is_null($platform_dependencies)) {
             throw new InvalidArgumentException('non-nullable platform_dependencies cannot be null');
@@ -641,9 +689,9 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets platform_dependencies_formatted
      *
-     * @return array<string,string[]>|null
+     * @return array<string,string[]>
      */
-    public function getPlatformDependenciesFormatted(): ?array
+    public function getPlatformDependenciesFormatted(): array
     {
         return $this->container['platform_dependencies_formatted'];
     }
@@ -651,11 +699,11 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets platform_dependencies_formatted
      *
-     * @param array<string,string[]>|null $platform_dependencies_formatted platform_dependencies_formatted
+     * @param array<string,string[]> $platform_dependencies_formatted platform_dependencies_formatted
      *
      * @return $this
      */
-    public function setPlatformDependenciesFormatted(?array $platform_dependencies_formatted): static
+    public function setPlatformDependenciesFormatted(array $platform_dependencies_formatted): static
     {
         if (is_null($platform_dependencies_formatted)) {
             throw new InvalidArgumentException('non-nullable platform_dependencies_formatted cannot be null');
@@ -668,9 +716,9 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets plugin_dependencies
      *
-     * @return array<string,\Aternos\HangarApi\Model\PluginDependency[]>|null
+     * @return array<string,\Aternos\HangarApi\Model\PluginDependency[]>
      */
-    public function getPluginDependencies(): ?array
+    public function getPluginDependencies(): array
     {
         return $this->container['plugin_dependencies'];
     }
@@ -678,11 +726,11 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets plugin_dependencies
      *
-     * @param array<string,\Aternos\HangarApi\Model\PluginDependency[]>|null $plugin_dependencies plugin_dependencies
+     * @param array<string,\Aternos\HangarApi\Model\PluginDependency[]> $plugin_dependencies plugin_dependencies
      *
      * @return $this
      */
-    public function setPluginDependencies(?array $plugin_dependencies): static
+    public function setPluginDependencies(array $plugin_dependencies): static
     {
         if (is_null($plugin_dependencies)) {
             throw new InvalidArgumentException('non-nullable plugin_dependencies cannot be null');
@@ -695,9 +743,9 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets project_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getProjectId(): ?int
+    public function getProjectId(): int
     {
         return $this->container['project_id'];
     }
@@ -705,11 +753,11 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets project_id
      *
-     * @param int|null $project_id project_id
+     * @param int $project_id project_id
      *
      * @return $this
      */
-    public function setProjectId(?int $project_id): static
+    public function setProjectId(int $project_id): static
     {
         if (is_null($project_id)) {
             throw new InvalidArgumentException('non-nullable project_id cannot be null');
@@ -722,9 +770,9 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets review_state
      *
-     * @return \Aternos\HangarApi\Model\ReviewState|null
+     * @return \Aternos\HangarApi\Model\ReviewState
      */
-    public function getReviewState(): ?\Aternos\HangarApi\Model\ReviewState
+    public function getReviewState(): \Aternos\HangarApi\Model\ReviewState
     {
         return $this->container['review_state'];
     }
@@ -732,11 +780,11 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets review_state
      *
-     * @param \Aternos\HangarApi\Model\ReviewState|null $review_state review_state
+     * @param \Aternos\HangarApi\Model\ReviewState $review_state review_state
      *
      * @return $this
      */
-    public function setReviewState(?\Aternos\HangarApi\Model\ReviewState $review_state): static
+    public function setReviewState(\Aternos\HangarApi\Model\ReviewState $review_state): static
     {
         if (is_null($review_state)) {
             throw new InvalidArgumentException('non-nullable review_state cannot be null');
@@ -749,9 +797,9 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets stats
      *
-     * @return \Aternos\HangarApi\Model\VersionStats|null
+     * @return \Aternos\HangarApi\Model\VersionStats
      */
-    public function getStats(): ?\Aternos\HangarApi\Model\VersionStats
+    public function getStats(): \Aternos\HangarApi\Model\VersionStats
     {
         return $this->container['stats'];
     }
@@ -759,11 +807,11 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets stats
      *
-     * @param \Aternos\HangarApi\Model\VersionStats|null $stats stats
+     * @param \Aternos\HangarApi\Model\VersionStats $stats stats
      *
      * @return $this
      */
-    public function setStats(?\Aternos\HangarApi\Model\VersionStats $stats): static
+    public function setStats(\Aternos\HangarApi\Model\VersionStats $stats): static
     {
         if (is_null($stats)) {
             throw new InvalidArgumentException('non-nullable stats cannot be null');
@@ -776,9 +824,9 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets visibility
      *
-     * @return \Aternos\HangarApi\Model\Visibility|null
+     * @return \Aternos\HangarApi\Model\Visibility
      */
-    public function getVisibility(): ?\Aternos\HangarApi\Model\Visibility
+    public function getVisibility(): \Aternos\HangarApi\Model\Visibility
     {
         return $this->container['visibility'];
     }
@@ -786,11 +834,11 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets visibility
      *
-     * @param \Aternos\HangarApi\Model\Visibility|null $visibility visibility
+     * @param \Aternos\HangarApi\Model\Visibility $visibility visibility
      *
      * @return $this
      */
-    public function setVisibility(?\Aternos\HangarApi\Model\Visibility $visibility): static
+    public function setVisibility(\Aternos\HangarApi\Model\Visibility $visibility): static
     {
         if (is_null($visibility)) {
             throw new InvalidArgumentException('non-nullable visibility cannot be null');

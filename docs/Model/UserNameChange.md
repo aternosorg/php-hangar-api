@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**date** | **\DateTime** |  | [optional]
-**new_name** | **string** |  | [optional]
-**old_name** | **string** |  | [optional]
+**date** | **\DateTime** |  |
+**new_name** | **string** |  |
+**old_name** | **string** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

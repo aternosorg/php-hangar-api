@@ -279,6 +279,21 @@ class ProjectChannel implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['color'] === null) {
+            $invalidProperties[] = "'color' can't be null";
+        }
+        if ($this->container['created_at'] === null) {
+            $invalidProperties[] = "'created_at' can't be null";
+        }
+        if ($this->container['description'] === null) {
+            $invalidProperties[] = "'description' can't be null";
+        }
+        if ($this->container['flags'] === null) {
+            $invalidProperties[] = "'flags' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -294,9 +309,9 @@ class ProjectChannel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets color
      *
-     * @return \Aternos\HangarApi\Model\Color|null
+     * @return \Aternos\HangarApi\Model\Color
      */
-    public function getColor(): ?\Aternos\HangarApi\Model\Color
+    public function getColor(): \Aternos\HangarApi\Model\Color
     {
         return $this->container['color'];
     }
@@ -304,11 +319,11 @@ class ProjectChannel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets color
      *
-     * @param \Aternos\HangarApi\Model\Color|null $color color
+     * @param \Aternos\HangarApi\Model\Color $color color
      *
      * @return $this
      */
-    public function setColor(?\Aternos\HangarApi\Model\Color $color): static
+    public function setColor(\Aternos\HangarApi\Model\Color $color): static
     {
         if (is_null($color)) {
             throw new InvalidArgumentException('non-nullable color cannot be null');
@@ -321,9 +336,9 @@ class ProjectChannel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets created_at
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getCreatedAt(): ?\DateTime
+    public function getCreatedAt(): \DateTime
     {
         return $this->container['created_at'];
     }
@@ -331,11 +346,11 @@ class ProjectChannel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets created_at
      *
-     * @param \DateTime|null $created_at created_at
+     * @param \DateTime $created_at created_at
      *
      * @return $this
      */
-    public function setCreatedAt(?\DateTime $created_at): static
+    public function setCreatedAt(\DateTime $created_at): static
     {
         if (is_null($created_at)) {
             throw new InvalidArgumentException('non-nullable created_at cannot be null');
@@ -348,9 +363,9 @@ class ProjectChannel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets description
      *
-     * @return string|null
+     * @return string
      */
-    public function getDescription(): ?string
+    public function getDescription(): string
     {
         return $this->container['description'];
     }
@@ -358,11 +373,11 @@ class ProjectChannel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets description
      *
-     * @param string|null $description description
+     * @param string $description description
      *
      * @return $this
      */
-    public function setDescription(?string $description): static
+    public function setDescription(string $description): static
     {
         if (is_null($description)) {
             throw new InvalidArgumentException('non-nullable description cannot be null');
@@ -375,9 +390,9 @@ class ProjectChannel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets flags
      *
-     * @return \Aternos\HangarApi\Model\ChannelFlag[]|null
+     * @return \Aternos\HangarApi\Model\ChannelFlag[]
      */
-    public function getFlags(): ?array
+    public function getFlags(): array
     {
         return $this->container['flags'];
     }
@@ -385,11 +400,11 @@ class ProjectChannel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets flags
      *
-     * @param \Aternos\HangarApi\Model\ChannelFlag[]|null $flags flags
+     * @param \Aternos\HangarApi\Model\ChannelFlag[] $flags flags
      *
      * @return $this
      */
-    public function setFlags(?array $flags): static
+    public function setFlags(array $flags): static
     {
         if (is_null($flags)) {
             throw new InvalidArgumentException('non-nullable flags cannot be null');
@@ -403,9 +418,9 @@ class ProjectChannel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -413,11 +428,11 @@ class ProjectChannel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets name
      *
-     * @param string|null $name name
+     * @param string $name name
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');

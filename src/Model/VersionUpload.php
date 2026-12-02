@@ -294,6 +294,9 @@ class VersionUpload implements ModelInterface, ArrayAccess, JsonSerializable
             $invalidProperties[] = "invalid value for 'channel', the character length must be bigger than or equal to 1.";
         }
 
+        if ($this->container['description'] === null) {
+            $invalidProperties[] = "'description' can't be null";
+        }
         if ($this->container['files'] === null) {
             $invalidProperties[] = "'files' can't be null";
         }
@@ -307,6 +310,9 @@ class VersionUpload implements ModelInterface, ArrayAccess, JsonSerializable
 
         if ($this->container['platform_dependencies'] === null) {
             $invalidProperties[] = "'platform_dependencies' can't be null";
+        }
+        if ($this->container['plugin_dependencies'] === null) {
+            $invalidProperties[] = "'plugin_dependencies' can't be null";
         }
         if ($this->container['version'] === null) {
             $invalidProperties[] = "'version' can't be null";
@@ -362,9 +368,9 @@ class VersionUpload implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets description
      *
-     * @return string|null
+     * @return string
      */
-    public function getDescription(): ?string
+    public function getDescription(): string
     {
         return $this->container['description'];
     }
@@ -372,11 +378,11 @@ class VersionUpload implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets description
      *
-     * @param string|null $description description
+     * @param string $description description
      *
      * @return $this
      */
-    public function setDescription(?string $description): static
+    public function setDescription(string $description): static
     {
         if (is_null($description)) {
             throw new InvalidArgumentException('non-nullable description cannot be null');
@@ -449,9 +455,9 @@ class VersionUpload implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets plugin_dependencies
      *
-     * @return array<string,\Aternos\HangarApi\Model\PluginDependency[]>|null
+     * @return array<string,\Aternos\HangarApi\Model\PluginDependency[]>
      */
-    public function getPluginDependencies(): ?array
+    public function getPluginDependencies(): array
     {
         return $this->container['plugin_dependencies'];
     }
@@ -459,11 +465,11 @@ class VersionUpload implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets plugin_dependencies
      *
-     * @param array<string,\Aternos\HangarApi\Model\PluginDependency[]>|null $plugin_dependencies Map of each platform's plugin dependencies
+     * @param array<string,\Aternos\HangarApi\Model\PluginDependency[]> $plugin_dependencies Map of each platform's plugin dependencies
      *
      * @return $this
      */
-    public function setPluginDependencies(?array $plugin_dependencies): static
+    public function setPluginDependencies(array $plugin_dependencies): static
     {
         if (is_null($plugin_dependencies)) {
             throw new InvalidArgumentException('non-nullable plugin_dependencies cannot be null');

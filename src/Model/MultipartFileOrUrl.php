@@ -79,7 +79,7 @@ class MultipartFileOrUrl implements ModelInterface, ArrayAccess, JsonSerializabl
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'external_url' => false,
+        'external_url' => true,
         'platforms' => false
     ];
 
@@ -259,6 +259,12 @@ class MultipartFileOrUrl implements ModelInterface, ArrayAccess, JsonSerializabl
     {
         $invalidProperties = [];
 
+        if ($this->container['external_url'] === null && !$this->isNullableSetToNull('external_url')) {
+            $invalidProperties[] = "'external_url' is required";
+        }
+        if ($this->container['platforms'] === null) {
+            $invalidProperties[] = "'platforms' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -291,7 +297,14 @@ class MultipartFileOrUrl implements ModelInterface, ArrayAccess, JsonSerializabl
     public function setExternalUrl(?string $external_url): static
     {
         if (is_null($external_url)) {
-            throw new InvalidArgumentException('non-nullable external_url cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'external_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('external_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['external_url'] = $external_url;
 
@@ -301,9 +314,9 @@ class MultipartFileOrUrl implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets platforms
      *
-     * @return \Aternos\HangarApi\Model\Platform[]|null
+     * @return \Aternos\HangarApi\Model\Platform[]
      */
-    public function getPlatforms(): ?array
+    public function getPlatforms(): array
     {
         return $this->container['platforms'];
     }
@@ -311,11 +324,11 @@ class MultipartFileOrUrl implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets platforms
      *
-     * @param \Aternos\HangarApi\Model\Platform[]|null $platforms List of platforms this jar runs on
+     * @param \Aternos\HangarApi\Model\Platform[] $platforms List of platforms this jar runs on
      *
      * @return $this
      */
-    public function setPlatforms(?array $platforms): static
+    public function setPlatforms(array $platforms): static
     {
         if (is_null($platforms)) {
             throw new InvalidArgumentException('non-nullable platforms cannot be null');

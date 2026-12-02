@@ -321,6 +321,39 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['avatar_url'] === null) {
+            $invalidProperties[] = "'avatar_url' can't be null";
+        }
+        if ($this->container['created_at'] === null) {
+            $invalidProperties[] = "'created_at' can't be null";
+        }
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['is_organization'] === null) {
+            $invalidProperties[] = "'is_organization' can't be null";
+        }
+        if ($this->container['locked'] === null) {
+            $invalidProperties[] = "'locked' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['name_history'] === null && !$this->isNullableSetToNull('name_history')) {
+            $invalidProperties[] = "'name_history' is required";
+        }
+        if ($this->container['project_count'] === null) {
+            $invalidProperties[] = "'project_count' can't be null";
+        }
+        if ($this->container['roles'] === null) {
+            $invalidProperties[] = "'roles' can't be null";
+        }
+        if ($this->container['socials'] === null && !$this->isNullableSetToNull('socials')) {
+            $invalidProperties[] = "'socials' is required";
+        }
+        if ($this->container['tagline'] === null) {
+            $invalidProperties[] = "'tagline' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -336,9 +369,9 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets avatar_url
      *
-     * @return string|null
+     * @return string
      */
-    public function getAvatarUrl(): ?string
+    public function getAvatarUrl(): string
     {
         return $this->container['avatar_url'];
     }
@@ -346,11 +379,11 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets avatar_url
      *
-     * @param string|null $avatar_url avatar_url
+     * @param string $avatar_url avatar_url
      *
      * @return $this
      */
-    public function setAvatarUrl(?string $avatar_url): static
+    public function setAvatarUrl(string $avatar_url): static
     {
         if (is_null($avatar_url)) {
             throw new InvalidArgumentException('non-nullable avatar_url cannot be null');
@@ -363,9 +396,9 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets created_at
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getCreatedAt(): ?\DateTime
+    public function getCreatedAt(): \DateTime
     {
         return $this->container['created_at'];
     }
@@ -373,11 +406,11 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets created_at
      *
-     * @param \DateTime|null $created_at created_at
+     * @param \DateTime $created_at created_at
      *
      * @return $this
      */
-    public function setCreatedAt(?\DateTime $created_at): static
+    public function setCreatedAt(\DateTime $created_at): static
     {
         if (is_null($created_at)) {
             throw new InvalidArgumentException('non-nullable created_at cannot be null');
@@ -390,9 +423,9 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -400,11 +433,11 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -417,9 +450,9 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets is_organization
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getIsOrganization(): ?bool
+    public function getIsOrganization(): bool
     {
         return $this->container['is_organization'];
     }
@@ -427,11 +460,11 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets is_organization
      *
-     * @param bool|null $is_organization is_organization
+     * @param bool $is_organization is_organization
      *
      * @return $this
      */
-    public function setIsOrganization(?bool $is_organization): static
+    public function setIsOrganization(bool $is_organization): static
     {
         if (is_null($is_organization)) {
             throw new InvalidArgumentException('non-nullable is_organization cannot be null');
@@ -444,9 +477,9 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets locked
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getLocked(): ?bool
+    public function getLocked(): bool
     {
         return $this->container['locked'];
     }
@@ -454,11 +487,11 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets locked
      *
-     * @param bool|null $locked locked
+     * @param bool $locked locked
      *
      * @return $this
      */
-    public function setLocked(?bool $locked): static
+    public function setLocked(bool $locked): static
     {
         if (is_null($locked)) {
             throw new InvalidArgumentException('non-nullable locked cannot be null');
@@ -471,9 +504,9 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -481,11 +514,11 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets name
      *
-     * @param string|null $name name
+     * @param string $name name
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -532,9 +565,9 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets project_count
      *
-     * @return int|null
+     * @return int
      */
-    public function getProjectCount(): ?int
+    public function getProjectCount(): int
     {
         return $this->container['project_count'];
     }
@@ -542,11 +575,11 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets project_count
      *
-     * @param int|null $project_count project_count
+     * @param int $project_count project_count
      *
      * @return $this
      */
-    public function setProjectCount(?int $project_count): static
+    public function setProjectCount(int $project_count): static
     {
         if (is_null($project_count)) {
             throw new InvalidArgumentException('non-nullable project_count cannot be null');
@@ -559,9 +592,9 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets roles
      *
-     * @return int[]|null
+     * @return int[]
      */
-    public function getRoles(): ?array
+    public function getRoles(): array
     {
         return $this->container['roles'];
     }
@@ -569,11 +602,11 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets roles
      *
-     * @param int[]|null $roles roles
+     * @param int[] $roles roles
      *
      * @return $this
      */
-    public function setRoles(?array $roles): static
+    public function setRoles(array $roles): static
     {
         if (is_null($roles)) {
             throw new InvalidArgumentException('non-nullable roles cannot be null');
@@ -620,9 +653,9 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets tagline
      *
-     * @return string|null
+     * @return string
      */
-    public function getTagline(): ?string
+    public function getTagline(): string
     {
         return $this->container['tagline'];
     }
@@ -630,11 +663,11 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets tagline
      *
-     * @param string|null $tagline tagline
+     * @param string $tagline tagline
      *
      * @return $this
      */
-    public function setTagline(?string $tagline): static
+    public function setTagline(string $tagline): static
     {
         if (is_null($tagline)) {
             throw new InvalidArgumentException('non-nullable tagline cannot be null');

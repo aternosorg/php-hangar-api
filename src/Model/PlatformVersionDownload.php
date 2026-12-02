@@ -80,9 +80,9 @@ class PlatformVersionDownload implements ModelInterface, ArrayAccess, JsonSerial
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'download_url' => false,
-        'external_url' => false,
-        'file_info' => false
+        'download_url' => true,
+        'external_url' => true,
+        'file_info' => true
     ];
 
     /**
@@ -265,6 +265,15 @@ class PlatformVersionDownload implements ModelInterface, ArrayAccess, JsonSerial
     {
         $invalidProperties = [];
 
+        if ($this->container['download_url'] === null && !$this->isNullableSetToNull('download_url')) {
+            $invalidProperties[] = "'download_url' is required";
+        }
+        if ($this->container['external_url'] === null && !$this->isNullableSetToNull('external_url')) {
+            $invalidProperties[] = "'external_url' is required";
+        }
+        if ($this->container['file_info'] === null && !$this->isNullableSetToNull('file_info')) {
+            $invalidProperties[] = "'file_info' is required";
+        }
         return $invalidProperties;
     }
 
@@ -297,7 +306,14 @@ class PlatformVersionDownload implements ModelInterface, ArrayAccess, JsonSerial
     public function setDownloadUrl(?string $download_url): static
     {
         if (is_null($download_url)) {
-            throw new InvalidArgumentException('non-nullable download_url cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'download_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('download_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['download_url'] = $download_url;
 
@@ -324,7 +340,14 @@ class PlatformVersionDownload implements ModelInterface, ArrayAccess, JsonSerial
     public function setExternalUrl(?string $external_url): static
     {
         if (is_null($external_url)) {
-            throw new InvalidArgumentException('non-nullable external_url cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'external_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('external_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['external_url'] = $external_url;
 
@@ -351,7 +374,14 @@ class PlatformVersionDownload implements ModelInterface, ArrayAccess, JsonSerial
     public function setFileInfo(?\Aternos\HangarApi\Model\FileInfo $file_info): static
     {
         if (is_null($file_info)) {
-            throw new InvalidArgumentException('non-nullable file_info cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'file_info');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('file_info', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['file_info'] = $file_info;
 

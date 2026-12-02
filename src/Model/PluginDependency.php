@@ -84,7 +84,7 @@ class PluginDependency implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'external_url' => false,
+        'external_url' => true,
         'name' => false,
         'platform' => false,
         'project_id' => false,
@@ -279,6 +279,21 @@ class PluginDependency implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['external_url'] === null && !$this->isNullableSetToNull('external_url')) {
+            $invalidProperties[] = "'external_url' is required";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['platform'] === null) {
+            $invalidProperties[] = "'platform' can't be null";
+        }
+        if ($this->container['project_id'] === null) {
+            $invalidProperties[] = "'project_id' can't be null";
+        }
+        if ($this->container['required'] === null) {
+            $invalidProperties[] = "'required' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -311,7 +326,14 @@ class PluginDependency implements ModelInterface, ArrayAccess, JsonSerializable
     public function setExternalUrl(?string $external_url): static
     {
         if (is_null($external_url)) {
-            throw new InvalidArgumentException('non-nullable external_url cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'external_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('external_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['external_url'] = $external_url;
 
@@ -321,9 +343,9 @@ class PluginDependency implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -331,11 +353,11 @@ class PluginDependency implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets name
      *
-     * @param string|null $name Name of the plugin dependency. For non-external dependencies, this should be the Hangar project name
+     * @param string $name Name of the plugin dependency. For non-external dependencies, this should be the Hangar project name
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -348,9 +370,9 @@ class PluginDependency implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets platform
      *
-     * @return \Aternos\HangarApi\Model\Platform|null
+     * @return \Aternos\HangarApi\Model\Platform
      */
-    public function getPlatform(): ?\Aternos\HangarApi\Model\Platform
+    public function getPlatform(): \Aternos\HangarApi\Model\Platform
     {
         return $this->container['platform'];
     }
@@ -358,11 +380,11 @@ class PluginDependency implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets platform
      *
-     * @param \Aternos\HangarApi\Model\Platform|null $platform Platform the dependency runs on
+     * @param \Aternos\HangarApi\Model\Platform $platform Platform the dependency runs on
      *
      * @return $this
      */
-    public function setPlatform(?\Aternos\HangarApi\Model\Platform $platform): static
+    public function setPlatform(\Aternos\HangarApi\Model\Platform $platform): static
     {
         if (is_null($platform)) {
             throw new InvalidArgumentException('non-nullable platform cannot be null');
@@ -375,9 +397,9 @@ class PluginDependency implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets project_id
      *
-     * @return int|null
+     * @return int
      */
-    public function getProjectId(): ?int
+    public function getProjectId(): int
     {
         return $this->container['project_id'];
     }
@@ -385,11 +407,11 @@ class PluginDependency implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets project_id
      *
-     * @param int|null $project_id Project ID of the dependency. Only for non-external dependencies
+     * @param int $project_id Project ID of the dependency. Only for non-external dependencies
      *
      * @return $this
      */
-    public function setProjectId(?int $project_id): static
+    public function setProjectId(int $project_id): static
     {
         if (is_null($project_id)) {
             throw new InvalidArgumentException('non-nullable project_id cannot be null');
@@ -402,9 +424,9 @@ class PluginDependency implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets required
      *
-     * @return bool|null
+     * @return bool
      */
-    public function getRequired(): ?bool
+    public function getRequired(): bool
     {
         return $this->container['required'];
     }
@@ -412,11 +434,11 @@ class PluginDependency implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets required
      *
-     * @param bool|null $required Whether the dependency is required for the plugin to function
+     * @param bool $required Whether the dependency is required for the plugin to function
      *
      * @return $this
      */
-    public function setRequired(?bool $required): static
+    public function setRequired(bool $required): static
     {
         if (is_null($required)) {
             throw new InvalidArgumentException('non-nullable required cannot be null');

@@ -258,6 +258,12 @@ class ApiSession implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['expires_in'] === null) {
+            $invalidProperties[] = "'expires_in' can't be null";
+        }
+        if ($this->container['token'] === null) {
+            $invalidProperties[] = "'token' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -273,9 +279,9 @@ class ApiSession implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets expires_in
      *
-     * @return int|null
+     * @return int
      */
-    public function getExpiresIn(): ?int
+    public function getExpiresIn(): int
     {
         return $this->container['expires_in'];
     }
@@ -283,11 +289,11 @@ class ApiSession implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets expires_in
      *
-     * @param int|null $expires_in Milliseconds this JWT expires in
+     * @param int $expires_in Milliseconds this JWT expires in
      *
      * @return $this
      */
-    public function setExpiresIn(?int $expires_in): static
+    public function setExpiresIn(int $expires_in): static
     {
         if (is_null($expires_in)) {
             throw new InvalidArgumentException('non-nullable expires_in cannot be null');
@@ -300,9 +306,9 @@ class ApiSession implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets token
      *
-     * @return string|null
+     * @return string
      */
-    public function getToken(): ?string
+    public function getToken(): string
     {
         return $this->container['token'];
     }
@@ -310,11 +316,11 @@ class ApiSession implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets token
      *
-     * @param string|null $token JWT used for authentication
+     * @param string $token JWT used for authentication
      *
      * @return $this
      */
-    public function setToken(?string $token): static
+    public function setToken(string $token): static
     {
         if (is_null($token)) {
             throw new InvalidArgumentException('non-nullable token cannot be null');

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **string** |  | [optional]
-**sha256_hash** | **string** |  | [optional]
-**size_bytes** | **int** |  | [optional]
+**name** | **string** |  |
+**sha256_hash** | **string** |  |
+**size_bytes** | **int** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

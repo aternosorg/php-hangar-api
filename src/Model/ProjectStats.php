@@ -286,6 +286,24 @@ class ProjectStats implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['downloads'] === null) {
+            $invalidProperties[] = "'downloads' can't be null";
+        }
+        if ($this->container['recent_downloads'] === null) {
+            $invalidProperties[] = "'recent_downloads' can't be null";
+        }
+        if ($this->container['recent_views'] === null) {
+            $invalidProperties[] = "'recent_views' can't be null";
+        }
+        if ($this->container['stars'] === null) {
+            $invalidProperties[] = "'stars' can't be null";
+        }
+        if ($this->container['views'] === null) {
+            $invalidProperties[] = "'views' can't be null";
+        }
+        if ($this->container['watchers'] === null) {
+            $invalidProperties[] = "'watchers' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -301,9 +319,9 @@ class ProjectStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets downloads
      *
-     * @return int|null
+     * @return int
      */
-    public function getDownloads(): ?int
+    public function getDownloads(): int
     {
         return $this->container['downloads'];
     }
@@ -311,11 +329,11 @@ class ProjectStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets downloads
      *
-     * @param int|null $downloads downloads
+     * @param int $downloads downloads
      *
      * @return $this
      */
-    public function setDownloads(?int $downloads): static
+    public function setDownloads(int $downloads): static
     {
         if (is_null($downloads)) {
             throw new InvalidArgumentException('non-nullable downloads cannot be null');
@@ -328,9 +346,9 @@ class ProjectStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets recent_downloads
      *
-     * @return int|null
+     * @return int
      */
-    public function getRecentDownloads(): ?int
+    public function getRecentDownloads(): int
     {
         return $this->container['recent_downloads'];
     }
@@ -338,11 +356,11 @@ class ProjectStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets recent_downloads
      *
-     * @param int|null $recent_downloads recent_downloads
+     * @param int $recent_downloads recent_downloads
      *
      * @return $this
      */
-    public function setRecentDownloads(?int $recent_downloads): static
+    public function setRecentDownloads(int $recent_downloads): static
     {
         if (is_null($recent_downloads)) {
             throw new InvalidArgumentException('non-nullable recent_downloads cannot be null');
@@ -355,9 +373,9 @@ class ProjectStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets recent_views
      *
-     * @return int|null
+     * @return int
      */
-    public function getRecentViews(): ?int
+    public function getRecentViews(): int
     {
         return $this->container['recent_views'];
     }
@@ -365,11 +383,11 @@ class ProjectStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets recent_views
      *
-     * @param int|null $recent_views recent_views
+     * @param int $recent_views recent_views
      *
      * @return $this
      */
-    public function setRecentViews(?int $recent_views): static
+    public function setRecentViews(int $recent_views): static
     {
         if (is_null($recent_views)) {
             throw new InvalidArgumentException('non-nullable recent_views cannot be null');
@@ -382,9 +400,9 @@ class ProjectStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets stars
      *
-     * @return int|null
+     * @return int
      */
-    public function getStars(): ?int
+    public function getStars(): int
     {
         return $this->container['stars'];
     }
@@ -392,11 +410,11 @@ class ProjectStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets stars
      *
-     * @param int|null $stars stars
+     * @param int $stars stars
      *
      * @return $this
      */
-    public function setStars(?int $stars): static
+    public function setStars(int $stars): static
     {
         if (is_null($stars)) {
             throw new InvalidArgumentException('non-nullable stars cannot be null');
@@ -409,9 +427,9 @@ class ProjectStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets views
      *
-     * @return int|null
+     * @return int
      */
-    public function getViews(): ?int
+    public function getViews(): int
     {
         return $this->container['views'];
     }
@@ -419,11 +437,11 @@ class ProjectStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets views
      *
-     * @param int|null $views views
+     * @param int $views views
      *
      * @return $this
      */
-    public function setViews(?int $views): static
+    public function setViews(int $views): static
     {
         if (is_null($views)) {
             throw new InvalidArgumentException('non-nullable views cannot be null');
@@ -436,9 +454,9 @@ class ProjectStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets watchers
      *
-     * @return int|null
+     * @return int
      */
-    public function getWatchers(): ?int
+    public function getWatchers(): int
     {
         return $this->container['watchers'];
     }
@@ -446,11 +464,11 @@ class ProjectStats implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets watchers
      *
-     * @param int|null $watchers watchers
+     * @param int $watchers watchers
      *
      * @return $this
      */
-    public function setWatchers(?int $watchers): static
+    public function setWatchers(int $watchers): static
     {
         if (is_null($watchers)) {
             throw new InvalidArgumentException('non-nullable watchers cannot be null');

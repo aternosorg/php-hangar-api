@@ -314,6 +314,36 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['avatar_url'] === null) {
+            $invalidProperties[] = "'avatar_url' can't be null";
+        }
+        if ($this->container['category'] === null) {
+            $invalidProperties[] = "'category' can't be null";
+        }
+        if ($this->container['created_at'] === null) {
+            $invalidProperties[] = "'created_at' can't be null";
+        }
+        if ($this->container['description'] === null) {
+            $invalidProperties[] = "'description' can't be null";
+        }
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['last_updated'] === null) {
+            $invalidProperties[] = "'last_updated' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['namespace'] === null) {
+            $invalidProperties[] = "'namespace' can't be null";
+        }
+        if ($this->container['stats'] === null) {
+            $invalidProperties[] = "'stats' can't be null";
+        }
+        if ($this->container['visibility'] === null) {
+            $invalidProperties[] = "'visibility' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -329,9 +359,9 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets avatar_url
      *
-     * @return string|null
+     * @return string
      */
-    public function getAvatarUrl(): ?string
+    public function getAvatarUrl(): string
     {
         return $this->container['avatar_url'];
     }
@@ -339,11 +369,11 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets avatar_url
      *
-     * @param string|null $avatar_url The url to the project's icon
+     * @param string $avatar_url The url to the project's icon
      *
      * @return $this
      */
-    public function setAvatarUrl(?string $avatar_url): static
+    public function setAvatarUrl(string $avatar_url): static
     {
         if (is_null($avatar_url)) {
             throw new InvalidArgumentException('non-nullable avatar_url cannot be null');
@@ -356,9 +386,9 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets category
      *
-     * @return \Aternos\HangarApi\Model\Category|null
+     * @return \Aternos\HangarApi\Model\Category
      */
-    public function getCategory(): ?\Aternos\HangarApi\Model\Category
+    public function getCategory(): \Aternos\HangarApi\Model\Category
     {
         return $this->container['category'];
     }
@@ -366,11 +396,11 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets category
      *
-     * @param \Aternos\HangarApi\Model\Category|null $category The category of the project
+     * @param \Aternos\HangarApi\Model\Category $category The category of the project
      *
      * @return $this
      */
-    public function setCategory(?\Aternos\HangarApi\Model\Category $category): static
+    public function setCategory(\Aternos\HangarApi\Model\Category $category): static
     {
         if (is_null($category)) {
             throw new InvalidArgumentException('non-nullable category cannot be null');
@@ -383,9 +413,9 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets created_at
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getCreatedAt(): ?\DateTime
+    public function getCreatedAt(): \DateTime
     {
         return $this->container['created_at'];
     }
@@ -393,11 +423,11 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets created_at
      *
-     * @param \DateTime|null $created_at created_at
+     * @param \DateTime $created_at created_at
      *
      * @return $this
      */
-    public function setCreatedAt(?\DateTime $created_at): static
+    public function setCreatedAt(\DateTime $created_at): static
     {
         if (is_null($created_at)) {
             throw new InvalidArgumentException('non-nullable created_at cannot be null');
@@ -410,9 +440,9 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets description
      *
-     * @return string|null
+     * @return string
      */
-    public function getDescription(): ?string
+    public function getDescription(): string
     {
         return $this->container['description'];
     }
@@ -420,11 +450,11 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets description
      *
-     * @param string|null $description The short description of the project
+     * @param string $description The short description of the project
      *
      * @return $this
      */
-    public function setDescription(?string $description): static
+    public function setDescription(string $description): static
     {
         if (is_null($description)) {
             throw new InvalidArgumentException('non-nullable description cannot be null');
@@ -437,9 +467,9 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->container['id'];
     }
@@ -447,11 +477,11 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets id
      *
-     * @param int|null $id The internal id of the project
+     * @param int $id The internal id of the project
      *
      * @return $this
      */
-    public function setId(?int $id): static
+    public function setId(int $id): static
     {
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
@@ -464,9 +494,9 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets last_updated
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
-    public function getLastUpdated(): ?\DateTime
+    public function getLastUpdated(): \DateTime
     {
         return $this->container['last_updated'];
     }
@@ -474,11 +504,11 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets last_updated
      *
-     * @param \DateTime|null $last_updated The last time the project was updated
+     * @param \DateTime $last_updated The last time the project was updated
      *
      * @return $this
      */
-    public function setLastUpdated(?\DateTime $last_updated): static
+    public function setLastUpdated(\DateTime $last_updated): static
     {
         if (is_null($last_updated)) {
             throw new InvalidArgumentException('non-nullable last_updated cannot be null');
@@ -491,9 +521,9 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->container['name'];
     }
@@ -501,11 +531,11 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets name
      *
-     * @param string|null $name The unique name of the project
+     * @param string $name The unique name of the project
      *
      * @return $this
      */
-    public function setName(?string $name): static
+    public function setName(string $name): static
     {
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
@@ -518,9 +548,9 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets namespace
      *
-     * @return \Aternos\HangarApi\Model\ProjectNamespace|null
+     * @return \Aternos\HangarApi\Model\ProjectNamespace
      */
-    public function getNamespace(): ?\Aternos\HangarApi\Model\ProjectNamespace
+    public function getNamespace(): \Aternos\HangarApi\Model\ProjectNamespace
     {
         return $this->container['namespace'];
     }
@@ -528,11 +558,11 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets namespace
      *
-     * @param \Aternos\HangarApi\Model\ProjectNamespace|null $namespace The namespace of the project
+     * @param \Aternos\HangarApi\Model\ProjectNamespace $namespace The namespace of the project
      *
      * @return $this
      */
-    public function setNamespace(?\Aternos\HangarApi\Model\ProjectNamespace $namespace): static
+    public function setNamespace(\Aternos\HangarApi\Model\ProjectNamespace $namespace): static
     {
         if (is_null($namespace)) {
             throw new InvalidArgumentException('non-nullable namespace cannot be null');
@@ -545,9 +575,9 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets stats
      *
-     * @return \Aternos\HangarApi\Model\ProjectStats|null
+     * @return \Aternos\HangarApi\Model\ProjectStats
      */
-    public function getStats(): ?\Aternos\HangarApi\Model\ProjectStats
+    public function getStats(): \Aternos\HangarApi\Model\ProjectStats
     {
         return $this->container['stats'];
     }
@@ -555,11 +585,11 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets stats
      *
-     * @param \Aternos\HangarApi\Model\ProjectStats|null $stats Stats of the project
+     * @param \Aternos\HangarApi\Model\ProjectStats $stats Stats of the project
      *
      * @return $this
      */
-    public function setStats(?\Aternos\HangarApi\Model\ProjectStats $stats): static
+    public function setStats(\Aternos\HangarApi\Model\ProjectStats $stats): static
     {
         if (is_null($stats)) {
             throw new InvalidArgumentException('non-nullable stats cannot be null');
@@ -572,9 +602,9 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets visibility
      *
-     * @return \Aternos\HangarApi\Model\Visibility|null
+     * @return \Aternos\HangarApi\Model\Visibility
      */
-    public function getVisibility(): ?\Aternos\HangarApi\Model\Visibility
+    public function getVisibility(): \Aternos\HangarApi\Model\Visibility
     {
         return $this->container['visibility'];
     }
@@ -582,11 +612,11 @@ class ProjectCompact implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets visibility
      *
-     * @param \Aternos\HangarApi\Model\Visibility|null $visibility The visibility of the project
+     * @param \Aternos\HangarApi\Model\Visibility $visibility The visibility of the project
      *
      * @return $this
      */
-    public function setVisibility(?\Aternos\HangarApi\Model\Visibility $visibility): static
+    public function setVisibility(\Aternos\HangarApi\Model\Visibility $visibility): static
     {
         if (is_null($visibility)) {
             throw new InvalidArgumentException('non-nullable visibility cannot be null');
