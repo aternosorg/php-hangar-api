@@ -112,15 +112,15 @@ class Project implements ModelInterface, ArrayAccess, JsonSerializable
         'description' => false,
         'id' => false,
         'last_updated' => false,
-        'main_page_content' => false,
-        'member_names' => false,
+        'main_page_content' => true,
+        'member_names' => true,
         'name' => false,
         'namespace' => false,
         'published_at' => true,
         'settings' => false,
         'stats' => false,
         'supported_platforms' => false,
-        'user_actions' => false,
+        'user_actions' => true,
         'visibility' => false
     ];
 
@@ -374,11 +374,11 @@ class Project implements ModelInterface, ArrayAccess, JsonSerializable
         if ($this->container['last_updated'] === null) {
             $invalidProperties[] = "'last_updated' can't be null";
         }
-        if ($this->container['main_page_content'] === null) {
-            $invalidProperties[] = "'main_page_content' can't be null";
+        if ($this->container['main_page_content'] === null && !$this->isNullableSetToNull('main_page_content')) {
+            $invalidProperties[] = "'main_page_content' is required";
         }
-        if ($this->container['member_names'] === null) {
-            $invalidProperties[] = "'member_names' can't be null";
+        if ($this->container['member_names'] === null && !$this->isNullableSetToNull('member_names')) {
+            $invalidProperties[] = "'member_names' is required";
         }
         if ($this->container['name'] === null) {
             $invalidProperties[] = "'name' can't be null";
@@ -398,8 +398,8 @@ class Project implements ModelInterface, ArrayAccess, JsonSerializable
         if ($this->container['supported_platforms'] === null) {
             $invalidProperties[] = "'supported_platforms' can't be null";
         }
-        if ($this->container['user_actions'] === null) {
-            $invalidProperties[] = "'user_actions' can't be null";
+        if ($this->container['user_actions'] === null && !$this->isNullableSetToNull('user_actions')) {
+            $invalidProperties[] = "'user_actions' is required";
         }
         if ($this->container['visibility'] === null) {
             $invalidProperties[] = "'visibility' can't be null";
@@ -581,9 +581,9 @@ class Project implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets main_page_content
      *
-     * @return string
+     * @return string|null
      */
-    public function getMainPageContent(): string
+    public function getMainPageContent(): ?string
     {
         return $this->container['main_page_content'];
     }
@@ -591,14 +591,21 @@ class Project implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets main_page_content
      *
-     * @param string $main_page_content The content of the main page
+     * @param string|null $main_page_content The content of the main page
      *
      * @return $this
      */
-    public function setMainPageContent(string $main_page_content): static
+    public function setMainPageContent(?string $main_page_content): static
     {
         if (is_null($main_page_content)) {
-            throw new InvalidArgumentException('non-nullable main_page_content cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'main_page_content');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('main_page_content', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['main_page_content'] = $main_page_content;
 
@@ -608,9 +615,9 @@ class Project implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets member_names
      *
-     * @return string[]
+     * @return string[]|null
      */
-    public function getMemberNames(): array
+    public function getMemberNames(): ?array
     {
         return $this->container['member_names'];
     }
@@ -618,14 +625,21 @@ class Project implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets member_names
      *
-     * @param string[] $member_names The names of the members of the project
+     * @param string[]|null $member_names The names of the members of the project
      *
      * @return $this
      */
-    public function setMemberNames(array $member_names): static
+    public function setMemberNames(?array $member_names): static
     {
         if (is_null($member_names)) {
-            throw new InvalidArgumentException('non-nullable member_names cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'member_names');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('member_names', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['member_names'] = $member_names;
 
@@ -804,9 +818,9 @@ class Project implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets user_actions
      *
-     * @return \Aternos\HangarApi\Model\UserActions
+     * @return \Aternos\HangarApi\Model\UserActions|null
      */
-    public function getUserActions(): \Aternos\HangarApi\Model\UserActions
+    public function getUserActions(): ?\Aternos\HangarApi\Model\UserActions
     {
         return $this->container['user_actions'];
     }
@@ -814,14 +828,21 @@ class Project implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets user_actions
      *
-     * @param \Aternos\HangarApi\Model\UserActions $user_actions Information about your interactions with the project
+     * @param \Aternos\HangarApi\Model\UserActions|null $user_actions Information about your interactions with the project
      *
      * @return $this
      */
-    public function setUserActions(\Aternos\HangarApi\Model\UserActions $user_actions): static
+    public function setUserActions(?\Aternos\HangarApi\Model\UserActions $user_actions): static
     {
         if (is_null($user_actions)) {
-            throw new InvalidArgumentException('non-nullable user_actions cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'user_actions');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('user_actions', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['user_actions'] = $user_actions;
 

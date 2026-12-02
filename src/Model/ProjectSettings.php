@@ -92,7 +92,7 @@ class ProjectSettings implements ModelInterface, ArrayAccess, JsonSerializable
         'keywords' => false,
         'license' => false,
         'links' => false,
-        'sponsors' => false,
+        'sponsors' => true,
         'tags' => false,
         'unlisted' => false
     ];
@@ -305,8 +305,8 @@ class ProjectSettings implements ModelInterface, ArrayAccess, JsonSerializable
         if ($this->container['links'] === null) {
             $invalidProperties[] = "'links' can't be null";
         }
-        if ($this->container['sponsors'] === null) {
-            $invalidProperties[] = "'sponsors' can't be null";
+        if ($this->container['sponsors'] === null && !$this->isNullableSetToNull('sponsors')) {
+            $invalidProperties[] = "'sponsors' is required";
         }
         if ($this->container['tags'] === null) {
             $invalidProperties[] = "'tags' can't be null";
@@ -439,9 +439,9 @@ class ProjectSettings implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets sponsors
      *
-     * @return string
+     * @return string|null
      */
-    public function getSponsors(): string
+    public function getSponsors(): ?string
     {
         return $this->container['sponsors'];
     }
@@ -449,14 +449,21 @@ class ProjectSettings implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets sponsors
      *
-     * @param string $sponsors sponsors
+     * @param string|null $sponsors sponsors
      *
      * @return $this
      */
-    public function setSponsors(string $sponsors): static
+    public function setSponsors(?string $sponsors): static
     {
         if (is_null($sponsors)) {
-            throw new InvalidArgumentException('non-nullable sponsors cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'sponsors');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('sponsors', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['sponsors'] = $sponsors;
 

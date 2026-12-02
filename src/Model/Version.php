@@ -112,7 +112,7 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
         'description' => false,
         'downloads' => false,
         'id' => false,
-        'member_names' => false,
+        'member_names' => true,
         'name' => false,
         'pinned_status' => false,
         'platform_dependencies' => false,
@@ -374,8 +374,8 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
         if ($this->container['id'] === null) {
             $invalidProperties[] = "'id' can't be null";
         }
-        if ($this->container['member_names'] === null) {
-            $invalidProperties[] = "'member_names' can't be null";
+        if ($this->container['member_names'] === null && !$this->isNullableSetToNull('member_names')) {
+            $invalidProperties[] = "'member_names' is required";
         }
         if ($this->container['name'] === null) {
             $invalidProperties[] = "'name' can't be null";
@@ -581,9 +581,9 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets member_names
      *
-     * @return string[]
+     * @return string[]|null
      */
-    public function getMemberNames(): array
+    public function getMemberNames(): ?array
     {
         return $this->container['member_names'];
     }
@@ -591,14 +591,21 @@ class Version implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets member_names
      *
-     * @param string[] $member_names member_names
+     * @param string[]|null $member_names member_names
      *
      * @return $this
      */
-    public function setMemberNames(array $member_names): static
+    public function setMemberNames(?array $member_names): static
     {
         if (is_null($member_names)) {
-            throw new InvalidArgumentException('non-nullable member_names cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'member_names');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('member_names', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['member_names'] = $member_names;
 

@@ -84,7 +84,7 @@ class LinkSection implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $openAPINullables = [
         'id' => false,
         'links' => false,
-        'title' => false,
+        'title' => true,
         'type' => false
     ];
 
@@ -278,8 +278,8 @@ class LinkSection implements ModelInterface, ArrayAccess, JsonSerializable
         if ($this->container['links'] === null) {
             $invalidProperties[] = "'links' can't be null";
         }
-        if ($this->container['title'] === null) {
-            $invalidProperties[] = "'title' can't be null";
+        if ($this->container['title'] === null && !$this->isNullableSetToNull('title')) {
+            $invalidProperties[] = "'title' is required";
         }
         if ($this->container['type'] === null) {
             $invalidProperties[] = "'type' can't be null";
@@ -353,9 +353,9 @@ class LinkSection implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets title
      *
-     * @return string
+     * @return string|null
      */
-    public function getTitle(): string
+    public function getTitle(): ?string
     {
         return $this->container['title'];
     }
@@ -363,14 +363,21 @@ class LinkSection implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets title
      *
-     * @param string $title title
+     * @param string|null $title title
      *
      * @return $this
      */
-    public function setTitle(string $title): static
+    public function setTitle(?string $title): static
     {
         if (is_null($title)) {
-            throw new InvalidArgumentException('non-nullable title cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'title');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('title', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['title'] = $title;
 

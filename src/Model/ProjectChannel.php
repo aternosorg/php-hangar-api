@@ -86,7 +86,7 @@ class ProjectChannel implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $openAPINullables = [
         'color' => false,
         'created_at' => false,
-        'description' => false,
+        'description' => true,
         'flags' => false,
         'name' => false
     ];
@@ -285,8 +285,8 @@ class ProjectChannel implements ModelInterface, ArrayAccess, JsonSerializable
         if ($this->container['created_at'] === null) {
             $invalidProperties[] = "'created_at' can't be null";
         }
-        if ($this->container['description'] === null) {
-            $invalidProperties[] = "'description' can't be null";
+        if ($this->container['description'] === null && !$this->isNullableSetToNull('description')) {
+            $invalidProperties[] = "'description' is required";
         }
         if ($this->container['flags'] === null) {
             $invalidProperties[] = "'flags' can't be null";
@@ -363,9 +363,9 @@ class ProjectChannel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets description
      *
-     * @return string
+     * @return string|null
      */
-    public function getDescription(): string
+    public function getDescription(): ?string
     {
         return $this->container['description'];
     }
@@ -373,14 +373,21 @@ class ProjectChannel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets description
      *
-     * @param string $description description
+     * @param string|null $description description
      *
      * @return $this
      */
-    public function setDescription(string $description): static
+    public function setDescription(?string $description): static
     {
         if (is_null($description)) {
-            throw new InvalidArgumentException('non-nullable description cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'description');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('description', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['description'] = $description;
 

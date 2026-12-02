@@ -106,7 +106,7 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
         'project_count' => false,
         'roles' => false,
         'socials' => true,
-        'tagline' => false
+        'tagline' => true
     ];
 
     /**
@@ -351,8 +351,8 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
         if ($this->container['socials'] === null && !$this->isNullableSetToNull('socials')) {
             $invalidProperties[] = "'socials' is required";
         }
-        if ($this->container['tagline'] === null) {
-            $invalidProperties[] = "'tagline' can't be null";
+        if ($this->container['tagline'] === null && !$this->isNullableSetToNull('tagline')) {
+            $invalidProperties[] = "'tagline' is required";
         }
         return $invalidProperties;
     }
@@ -653,9 +653,9 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets tagline
      *
-     * @return string
+     * @return string|null
      */
-    public function getTagline(): string
+    public function getTagline(): ?string
     {
         return $this->container['tagline'];
     }
@@ -663,14 +663,21 @@ class User implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets tagline
      *
-     * @param string $tagline tagline
+     * @param string|null $tagline tagline
      *
      * @return $this
      */
-    public function setTagline(string $tagline): static
+    public function setTagline(?string $tagline): static
     {
         if (is_null($tagline)) {
-            throw new InvalidArgumentException('non-nullable tagline cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'tagline');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('tagline', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['tagline'] = $tagline;
 
