@@ -1,7 +1,8 @@
 {
     "name": "aternos/hangar-api",
-    "type": "library",
     "description": "PHP Client for the Hangar API. This client is based on the openapi spec.",
+    "license": "MIT",
+    "type": "library",
     "keywords": [
         "hangar",
         "papermc",
@@ -10,20 +11,19 @@
         "php",
         "api"
     ],
-    "homepage": "https://github.com/aternosorg/php-hangar-api",
-    "license": "MIT",
     "authors": [
         {
             "name": "Aternos GmbH",
             "homepage": "https://aternos.gmbh"
         }
     ],
+    "homepage": "https://github.com/aternosorg/php-hangar-api",
     "require": {
         "php": "^8.4",
-        "composer-runtime-api": "^2.0",
         "ext-curl": "*",
         "ext-json": "*",
         "ext-mbstring": "*",
+        "composer-runtime-api": "^2.0",
         "guzzlehttp/guzzle": "^7.15.2 || ^8.2",
         "guzzlehttp/psr7": "^2.12.3 || ^3.1"
     },
